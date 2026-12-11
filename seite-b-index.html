@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<title>TDS Seite B</title>
+<style>
+  body { font: 17px/1.55 system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+  .card { border: 1px solid #ddd; border-radius: 10px; padding: 20px 24px; }
+  button { font: inherit; padding: 8px 20px; border-radius: 8px; border: 0; background: #2f6fde; color: #fff; cursor: pointer; }
+  .muted { color: #666; font-size: 0.9rem; }
+  code { background: #f3f3f3; padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<h1>TDS Seite B</h1>
+<div class="card" id="consent">
+  <p>Diese Seite gehört zum Projekt „Technischer Datenschutz“ (Hochschule Rhein-Waal). Sie bindet einen
+     eigenen Test-Tracker ein, um zu messen, ob ein Tracker einen Browser über zwei Seiten hinweg
+     wiedererkennt. Dabei werden IP-Adresse, User-Agent, eine zufällige Tracker-ID (Cookie) und ein
+     kleiner Browser-Fingerabdruck an unseren Server gesendet. Die Daten dienen nur dem Projekt und
+     werden nach Projektende gelöscht.</p>
+  <p class="muted">This page belongs to a university privacy project and loads a test tracker
+     (IP, user agent, random cookie ID, small fingerprint). Data is deleted after the project.</p>
+  <p>Testlauf: <code id="label">–</code></p>
+  <button id="ok" type="button">Zustimmen und Test starten</button>
+</div>
+<p id="done" hidden>Danke, der Tracker wurde geladen. Du kannst das Fenster schließen.</p>
+
+<script>
+  // Adresse des Trackers (DuckDNS-Name, zeigt auf den TDS-Server)
+  var TRACKER = 'https://tds-tracker.duckdns.org';
+  var label = new URLSearchParams(location.search).get('label') || '';
+  document.getElementById('label').textContent = label || '(ohne Label)';
+  document.getElementById('ok').onclick = function () {
+    var q = 'l=' + encodeURIComponent(label) + '&p=B';
+    ['/lib/app.js', '/analytics/analytics.js'].forEach(function (path) {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = TRACKER + path + '?' + q;
+      document.head.appendChild(s);
+    });
+    document.getElementById('consent').hidden = true;
+    document.getElementById('done').hidden = false;
+  };
+</script>
+</body>
+</html>
